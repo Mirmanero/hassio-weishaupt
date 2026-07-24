@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 - 2026-07-24
+
+- Feature (breaking change): Translate sensor/select state values. All `value_map` enum states (e.g. operating modes, statuses, burner/cascade phases) and the fault/warning status decoder now report stable machine-readable slugs (e.g. `standby`, `time_program_1`, `fault_active`) instead of raw German text, translated via Home Assistant's per-entity `state` translations (`entity.<platform>.<translation_key>.state`). Affected sensors are now `device_class: enum`. Existing automations matching on the old German state strings (e.g. `state == 'Standby'`) will need to be updated to match the new slugs (e.g. `state == 'standby'`).
+
 ## 0.2.6 - 2026-07-23
 
 - Feature: Translate all sensor, select and button entity names via Home Assistant's `translation_key` mechanism instead of hardcoded German strings. Adds English and Italian translations alongside the existing German ones; any other HA language falls back to English.

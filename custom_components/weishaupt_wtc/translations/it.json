@@ -24,18 +24,73 @@
     "entity": {
         "select": {
             "sg_betriebsart_hk1_vorgabe": {
-                "name": "Modalità di Funzionamento CR1 Preimpostata"
+                "name": "Modalità di Funzionamento CR1 Preimpostata",
+                "state": {
+                    "standby": "Standby",
+                    "time_program_1": "Programma Orario 1",
+                    "time_program_2": "Programma Orario 2",
+                    "time_program_3": "Programma Orario 3",
+                    "summer": "Estate",
+                    "comfort": "Comfort",
+                    "normal": "Normale",
+                    "setback": "Ridotto"
+                }
             }
         },
         "sensor": {
             "sg_sowi_umschaltung_hk1": {
-                "name": "Commutazione Estate/Inverno CR1"
+                "name": "Commutazione Estate/Inverno CR1",
+                "state": {
+                    "off": "Spento",
+                    "on": "Acceso"
+                }
             },
             "sg_betriebsart_hk1_aktuell": {
-                "name": "Modalità di Funzionamento CR1 Attuale"
+                "name": "Modalità di Funzionamento CR1 Attuale",
+                "state": {
+                    "system_standby": "Standby Sistema",
+                    "system_summer": "Estate Sistema",
+                    "screed_function_heating": "Riscaldamento Funzionale Massetto",
+                    "screed_curing_heating": "Riscaldamento Essiccazione Massetto",
+                    "vacation": "Vacanza",
+                    "time_program_1": "Programma Orario 1",
+                    "time_program_2": "Programma Orario 2",
+                    "time_program_3": "Programma Orario 3",
+                    "summer": "Estate",
+                    "setback": "Ridotto",
+                    "normal": "Normale",
+                    "comfort": "Comfort",
+                    "standby": "Standby"
+                }
             },
             "sg_status_hk1": {
-                "name": "Stato CR1"
+                "name": "Stato CR1",
+                "state": {
+                    "room_frost_protection": "Protezione Antigelo Ambiente",
+                    "system_frost_protection": "Protezione Antigelo Impianto",
+                    "input_h1_special": "Ingresso H1: Speciale",
+                    "input_h1_comfort": "Ingresso H1: Comfort",
+                    "input_h1_normal": "Ingresso H1: Normale",
+                    "input_h1_setback": "Ingresso H1: Ridotto",
+                    "input_h1_standby": "Ingresso H1: Standby",
+                    "input_h1_emergency_stop": "Ingresso H1: Arresto di Emergenza",
+                    "party": "Party",
+                    "optimization": "Ottimizzazione",
+                    "outdoor_temp_level_boost": "Innalzamento Livello Temperatura Esterna",
+                    "ext_emergency_offtake": "Prelievo di Emergenza Esterno",
+                    "ext_excess_supply": "Eccesso di Fornitura Esterno",
+                    "ext_heat_setpoint": "Setpoint di Riscaldamento Esterno",
+                    "dhw_priority": "Priorità ACS",
+                    "summer_mode_weather_compensated": "Modalità Estiva (Climatica)",
+                    "heating_limit_room": "Limite Riscaldamento Ambiente",
+                    "heating_limit_flow": "Limite Riscaldamento Mandata",
+                    "room_thermostat": "Termostato Ambiente",
+                    "comfort": "Comfort",
+                    "normal": "Normale",
+                    "setback": "Ridotto",
+                    "frost": "Gelo",
+                    "frost_protection_active": "Protezione Antigelo Attiva"
+                }
             },
             "sg_raumsolltemperatur_komfort": {
                 "name": "Temperatura Ambiente Impostata Comfort"
@@ -83,7 +138,14 @@
                 "name": "Blocco Errori CANopen"
             },
             "sg_fehler_warnung_status": {
-                "name": "Stato Errore/Avviso"
+                "name": "Stato Errore/Avviso",
+                "state": {
+                    "fault": "Errore",
+                    "warning": "Avviso",
+                    "info": "Info",
+                    "fault_active": "Errore Attivo",
+                    "no_message": "Nessuna Segnalazione"
+                }
             },
             "sg_fehlernummer": {
                 "name": "Numero Errore"
@@ -92,7 +154,12 @@
                 "name": "Modulo Errore"
             },
             "sg_systembetriebsart": {
-                "name": "Modalità di Funzionamento Sistema"
+                "name": "Modalità di Funzionamento Sistema",
+                "state": {
+                    "standby": "Standby",
+                    "summer": "Estate",
+                    "automatic": "Automatico"
+                }
             },
             "sg_aussentemperatur": {
                 "name": "Temperatura Esterna"
@@ -104,7 +171,22 @@
                 "name": "Richiesta di Calore ACS"
             },
             "sg_status_warmwasser": {
-                "name": "Stato ACS"
+                "name": "Stato ACS",
+                "state": {
+                    "standby_inactive": "Standby: Inattivo",
+                    "time_program_normal": "Programma Orario - Normale",
+                    "time_program_setback": "Programma Orario - Ridotto",
+                    "dhw_charging_active": "Carica ACS Attiva",
+                    "service": "Assistenza",
+                    "overtemp_alternative_energy": "Sovratemperatura Energia Alternativa",
+                    "surplus_alternative_energy": "Eccesso Energia Alternativa",
+                    "dhw_acceptance_alternative_energy": "Accettazione ACS Energia Alternativa",
+                    "frost_protection": "Protezione Antigelo",
+                    "standby_via_system_switch": "Standby tramite Selettore di Sistema",
+                    "standby_via_input_h2": "Standby tramite Ingresso H2",
+                    "normal_via_input_h2": "Normale tramite Ingresso H2",
+                    "setback_via_input_h2": "Ridotto tramite Ingresso H2"
+                }
             },
             "sg_wwsolltemperatur_normal": {
                 "name": "Temperatura ACS Impostata Normale"
@@ -122,10 +204,20 @@
                 "name": "Temperatura di Ritorno Ricircolo"
             },
             "sg_pumpe_warmwasser": {
-                "name": "Pompa ACS"
+                "name": "Pompa ACS",
+                "state": {
+                    "off": "Spento",
+                    "on": "Acceso"
+                }
             },
             "sg_folgewechsel": {
-                "name": "Cambio Sequenza"
+                "name": "Cambio Sequenza",
+                "state": {
+                    "normal": "Normale",
+                    "inverted": "Invertito",
+                    "time_based": "Basato sul Tempo",
+                    "operating_hours": "Ore di Funzionamento"
+                }
             },
             "sg_wechselzeit": {
                 "name": "Tempo di Commutazione"
@@ -164,10 +256,33 @@
                 "name": "Ora / Data"
             },
             "wtc_betriebsphase": {
-                "name": "Fase di Funzionamento WTC"
+                "name": "Fase di Funzionamento WTC",
+                "state": {
+                    "normal_operation": "Funzionamento Normale",
+                    "pump_overrun": "Post-circolazione Pompa",
+                    "burner_cycle_lockout_heating": "Blocco Ciclo Bruciatore Riscaldamento",
+                    "min_heat_output_lockout": "Blocco Potenza Minima di Riscaldamento",
+                    "gas_valve_adaptation_running": "Adattamento Valvola Gas in Corso",
+                    "delayed_heating_operation": "Funzionamento Riscaldamento Ritardato",
+                    "dhw_soft_start": "Avvio Graduale ACS",
+                    "remote_control_derating": "Derating Telecomando",
+                    "flow_flue_gas_spread": "Differenziale Mandata/Fumi",
+                    "flow_return_spread": "Differenziale Mandata/Ritorno",
+                    "flue_gas_temp_derating": "Derating Temperatura Fumi",
+                    "remote_control_shutdown": "Spegnimento Telecomando",
+                    "min_circulation_shutdown": "Spegnimento Circolazione Minima",
+                    "scot_calibration_running": "Calibrazione SCOT in Corso"
+                }
             },
             "wtc_betriebsphase_brenner": {
-                "name": "Fase di Funzionamento Bruciatore"
+                "name": "Fase di Funzionamento Bruciatore",
+                "state": {
+                    "burner_off": "Bruciatore Spento",
+                    "pre_purge": "Pre-Ventilazione",
+                    "burner_on_open_loop": "Bruciatore Acceso: Controllo in Anello Aperto",
+                    "burner_on_closed_loop": "Bruciatore Acceso: Controllo in Anello Chiuso",
+                    "post_purge": "Post-Ventilazione"
+                }
             },
             "wtc_vorlaufsolltemperatur": {
                 "name": "Temperatura di Mandata Impostata WTC"
@@ -200,16 +315,71 @@
                 "name": "Quantità di Calore Giorno Precedente ACS"
             },
             "hk_betriebsart_vorgabe": {
-                "name": "Modalità di Funzionamento CR Preimpostata"
+                "name": "Modalità di Funzionamento CR Preimpostata",
+                "state": {
+                    "standby": "Standby",
+                    "time_program_1": "Programma Orario 1",
+                    "time_program_2": "Programma Orario 2",
+                    "time_program_3": "Programma Orario 3",
+                    "summer": "Estate",
+                    "comfort": "Comfort",
+                    "normal": "Normale",
+                    "setback": "Ridotto"
+                }
             },
             "hk_sowi_umschaltung": {
-                "name": "Commutazione Estate/Inverno CR"
+                "name": "Commutazione Estate/Inverno CR",
+                "state": {
+                    "off": "Spento",
+                    "on": "Acceso"
+                }
             },
             "hk_betriebsart_aktuell": {
-                "name": "Modalità di Funzionamento CR Attuale"
+                "name": "Modalità di Funzionamento CR Attuale",
+                "state": {
+                    "system_standby": "Standby Sistema",
+                    "system_summer": "Estate Sistema",
+                    "screed_function_heating": "Riscaldamento Funzionale Massetto",
+                    "screed_curing_heating": "Riscaldamento Essiccazione Massetto",
+                    "vacation": "Vacanza",
+                    "time_program_1": "Programma Orario 1",
+                    "time_program_2": "Programma Orario 2",
+                    "time_program_3": "Programma Orario 3",
+                    "summer": "Estate",
+                    "setback": "Ridotto",
+                    "normal": "Normale",
+                    "comfort": "Comfort",
+                    "standby": "Standby"
+                }
             },
             "hk_status": {
-                "name": "Stato CR"
+                "name": "Stato CR",
+                "state": {
+                    "room_frost_protection": "Protezione Antigelo Ambiente",
+                    "system_frost_protection": "Protezione Antigelo Impianto",
+                    "input_h1_special": "Ingresso H1: Speciale",
+                    "input_h1_comfort": "Ingresso H1: Comfort",
+                    "input_h1_normal": "Ingresso H1: Normale",
+                    "input_h1_setback": "Ingresso H1: Ridotto",
+                    "input_h1_standby": "Ingresso H1: Standby",
+                    "input_h1_emergency_stop": "Ingresso H1: Arresto di Emergenza",
+                    "party": "Party",
+                    "optimization": "Ottimizzazione",
+                    "outdoor_temp_level_boost": "Innalzamento Livello Temperatura Esterna",
+                    "ext_emergency_offtake": "Prelievo di Emergenza Esterno",
+                    "ext_excess_supply": "Eccesso di Fornitura Esterno",
+                    "ext_heat_setpoint": "Setpoint di Riscaldamento Esterno",
+                    "dhw_priority": "Priorità ACS",
+                    "summer_mode_weather_compensated": "Modalità Estiva (Climatica)",
+                    "heating_limit_room": "Limite Riscaldamento Ambiente",
+                    "heating_limit_flow": "Limite Riscaldamento Mandata",
+                    "room_thermostat": "Termostato Ambiente",
+                    "comfort": "Comfort",
+                    "normal": "Normale",
+                    "setback": "Ridotto",
+                    "frost": "Gelo",
+                    "frost_protection_active": "Protezione Antigelo Attiva"
+                }
             },
             "hk_raumsolltemperatur_komfort": {
                 "name": "Temperatura Ambiente Impostata CR Comfort"

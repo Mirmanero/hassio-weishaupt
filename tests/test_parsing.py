@@ -31,11 +31,11 @@ class ParsingTests(unittest.TestCase):
 
     def test_decode_fault_status(self) -> None:
         """Decode documented fault status values."""
-        self.assertEqual(parsing.decode_fault_status(0x0000), "Keine Meldung")
-        self.assertEqual(parsing.decode_fault_status(0x0001), "Fehler")
-        self.assertEqual(parsing.decode_fault_status(0x0002), "Warnung")
-        self.assertEqual(parsing.decode_fault_status(0x0003), "Info")
-        self.assertEqual(parsing.decode_fault_status(0x0100), "Fehler aktiv")
+        self.assertEqual(parsing.decode_fault_status(0x0000), "no_message")
+        self.assertEqual(parsing.decode_fault_status(0x0001), "fault")
+        self.assertEqual(parsing.decode_fault_status(0x0002), "warning")
+        self.assertEqual(parsing.decode_fault_status(0x0003), "info")
+        self.assertEqual(parsing.decode_fault_status(0x0100), "fault_active")
 
     def test_decode_module_attributes(self) -> None:
         """Split module identifier into documented ID and index fields."""
