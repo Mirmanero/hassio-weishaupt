@@ -7,7 +7,11 @@ from functools import cached_property
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from homeassistant.components.sensor import RestoreSensor, SensorEntity
+from homeassistant.components.sensor import (
+    RestoreSensor,
+    SensorDeviceClass,
+    SensorEntity,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, callback
@@ -34,6 +38,10 @@ from .sensors import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+# Options for the sg_fehler_warnung_status sensor, decoded via parsing.decode_fault_status
+# rather than a WeishauptSensorDefinition.value_map.
+FAULT_STATUS_OPTIONS = ["fault", "warning", "info", "fault_active", "no_message"]
 
 DEVICE_GROUP_NAMES = {
     WeishauptDeviceGroup.SG: "Systemgerät",
@@ -154,6 +162,15 @@ class WeishauptSensorEntity(
         self._attr_icon = sensor_def.icon
         if sensor_def.precision is not None:
             self._attr_suggested_display_precision = sensor_def.precision
+
+        # Sensors backed by a value_map (or the fault status decoder) report a
+        # fixed set of machine-readable states, translated via translation_key.
+        if sensor_def.value_map is not None:
+            self._attr_device_class = SensorDeviceClass.ENUM
+            self._attr_options = list(sensor_def.value_map.values())
+        elif sensor_def.key == "sg_fehler_warnung_status":
+            self._attr_device_class = SensorDeviceClass.ENUM
+            self._attr_options = FAULT_STATUS_OPTIONS
 
         if sensor_def.entity_category == "diagnostic":
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
@@ -278,9 +295,10 @@ class WeishauptSensorEntity(
         if sensor_def.key == "sg_fehler_warnung_status":
             return decode_fault_status(raw_value)
 
-        # If there's a value map, return the mapped string
+        # If there's a value map, return the mapped state (None for undocumented
+        # raw values, since it's an ENUM sensor and must report one of its options)
         if sensor_def.value_map is not None:
-            return sensor_def.value_map.get(raw_value, f"Unknown ({raw_value})")
+            return sensor_def.value_map.get(raw_value)
 
         # Apply scale factor
         if sensor_def.scale != 1.0:

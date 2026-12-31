@@ -28,18 +28,73 @@
     "entity": {
         "select": {
             "sg_betriebsart_hk1_vorgabe": {
-                "name": "HC1 Operating Mode Setpoint"
+                "name": "HC1 Operating Mode Setpoint",
+                "state": {
+                    "standby": "Standby",
+                    "time_program_1": "Time Program 1",
+                    "time_program_2": "Time Program 2",
+                    "time_program_3": "Time Program 3",
+                    "summer": "Summer",
+                    "comfort": "Comfort",
+                    "normal": "Normal",
+                    "setback": "Setback"
+                }
             }
         },
         "sensor": {
             "sg_sowi_umschaltung_hk1": {
-                "name": "HC1 Summer/Winter Switchover"
+                "name": "HC1 Summer/Winter Switchover",
+                "state": {
+                    "off": "Off",
+                    "on": "On"
+                }
             },
             "sg_betriebsart_hk1_aktuell": {
-                "name": "HC1 Operating Mode Current"
+                "name": "HC1 Operating Mode Current",
+                "state": {
+                    "system_standby": "System Standby",
+                    "system_summer": "System Summer",
+                    "screed_function_heating": "Screed Function Heating",
+                    "screed_curing_heating": "Screed Curing Heating",
+                    "vacation": "Vacation",
+                    "time_program_1": "Time Program 1",
+                    "time_program_2": "Time Program 2",
+                    "time_program_3": "Time Program 3",
+                    "summer": "Summer",
+                    "setback": "Setback",
+                    "normal": "Normal",
+                    "comfort": "Comfort",
+                    "standby": "Standby"
+                }
             },
             "sg_status_hk1": {
-                "name": "HC1 Status"
+                "name": "HC1 Status",
+                "state": {
+                    "room_frost_protection": "Room Frost Protection",
+                    "system_frost_protection": "System Frost Protection",
+                    "input_h1_special": "Input H1: Special",
+                    "input_h1_comfort": "Input H1: Comfort",
+                    "input_h1_normal": "Input H1: Normal",
+                    "input_h1_setback": "Input H1: Setback",
+                    "input_h1_standby": "Input H1: Standby",
+                    "input_h1_emergency_stop": "Input H1: Emergency Stop",
+                    "party": "Party",
+                    "optimization": "Optimization",
+                    "outdoor_temp_level_boost": "Outdoor Temperature Level Boost",
+                    "ext_emergency_offtake": "External Emergency Offtake",
+                    "ext_excess_supply": "External Excess Supply",
+                    "ext_heat_setpoint": "External Heat Setpoint",
+                    "dhw_priority": "DHW Priority",
+                    "summer_mode_weather_compensated": "Summer Mode (Weather Compensated)",
+                    "heating_limit_room": "Heating Limit Room",
+                    "heating_limit_flow": "Heating Limit Flow",
+                    "room_thermostat": "Room Thermostat",
+                    "comfort": "Comfort",
+                    "normal": "Normal",
+                    "setback": "Setback",
+                    "frost": "Frost",
+                    "frost_protection_active": "Frost Protection Active"
+                }
             },
             "sg_raumsolltemperatur_komfort": {
                 "name": "Room Setpoint Temperature Comfort"
@@ -87,7 +142,14 @@
                 "name": "CANopen Fault Block"
             },
             "sg_fehler_warnung_status": {
-                "name": "Fault/Warning Status"
+                "name": "Fault/Warning Status",
+                "state": {
+                    "fault": "Fault",
+                    "warning": "Warning",
+                    "info": "Info",
+                    "fault_active": "Fault Active",
+                    "no_message": "No Message"
+                }
             },
             "sg_fehlernummer": {
                 "name": "Fault Number"
@@ -96,7 +158,12 @@
                 "name": "Fault Module"
             },
             "sg_systembetriebsart": {
-                "name": "System Operating Mode"
+                "name": "System Operating Mode",
+                "state": {
+                    "standby": "Standby",
+                    "summer": "Summer",
+                    "automatic": "Automatic"
+                }
             },
             "sg_aussentemperatur": {
                 "name": "Outdoor Temperature"
@@ -108,7 +175,22 @@
                 "name": "DHW Heat Demand"
             },
             "sg_status_warmwasser": {
-                "name": "DHW Status"
+                "name": "DHW Status",
+                "state": {
+                    "standby_inactive": "Standby: Inactive",
+                    "time_program_normal": "Time Program - Normal",
+                    "time_program_setback": "Time Program - Setback",
+                    "dhw_charging_active": "DHW Charging Active",
+                    "service": "Service",
+                    "overtemp_alternative_energy": "Overtemperature Alternative Energy",
+                    "surplus_alternative_energy": "Surplus Alternative Energy",
+                    "dhw_acceptance_alternative_energy": "DHW Acceptance Alternative Energy",
+                    "frost_protection": "Frost Protection",
+                    "standby_via_system_switch": "Standby via System Switch",
+                    "standby_via_input_h2": "Standby via Input H2",
+                    "normal_via_input_h2": "Normal via Input H2",
+                    "setback_via_input_h2": "Setback via Input H2"
+                }
             },
             "sg_wwsolltemperatur_normal": {
                 "name": "DHW Setpoint Temperature Normal"
@@ -126,10 +208,20 @@
                 "name": "Circulation Return Temperature"
             },
             "sg_pumpe_warmwasser": {
-                "name": "DHW Pump"
+                "name": "DHW Pump",
+                "state": {
+                    "off": "Off",
+                    "on": "On"
+                }
             },
             "sg_folgewechsel": {
-                "name": "Sequence Change"
+                "name": "Sequence Change",
+                "state": {
+                    "normal": "Normal",
+                    "inverted": "Inverted",
+                    "time_based": "Time-Based",
+                    "operating_hours": "Operating Hours"
+                }
             },
             "sg_wechselzeit": {
                 "name": "Switch Time"
@@ -219,10 +311,33 @@
                 "name": "Time / Date"
             },
             "wtc_betriebsphase": {
-                "name": "WTC Operating Phase"
+                "name": "WTC Operating Phase",
+                "state": {
+                    "normal_operation": "Normal Operation",
+                    "pump_overrun": "Pump Overrun",
+                    "burner_cycle_lockout_heating": "Burner Cycle Lockout Heating",
+                    "min_heat_output_lockout": "Minimum Heat Output Lockout",
+                    "gas_valve_adaptation_running": "Gas Valve Adaptation Running",
+                    "delayed_heating_operation": "Delayed Heating Operation",
+                    "dhw_soft_start": "DHW Soft Start",
+                    "remote_control_derating": "Remote Control Derating",
+                    "flow_flue_gas_spread": "Flow/Flue Gas Spread",
+                    "flow_return_spread": "Flow/Return Spread",
+                    "flue_gas_temp_derating": "Flue Gas Temperature Derating",
+                    "remote_control_shutdown": "Remote Control Shutdown",
+                    "min_circulation_shutdown": "Minimum Circulation Shutdown",
+                    "scot_calibration_running": "SCOT Calibration Running"
+                }
             },
             "wtc_betriebsphase_brenner": {
-                "name": "Burner Operating Phase"
+                "name": "Burner Operating Phase",
+                "state": {
+                    "burner_off": "Burner Off",
+                    "pre_purge": "Pre-Purge",
+                    "burner_on_open_loop": "Burner On: Open-Loop",
+                    "burner_on_closed_loop": "Burner On: Closed-Loop",
+                    "post_purge": "Post-Purge"
+                }
             },
             "wtc_istleistung": {
                 "name": "WTC Current Output"
@@ -270,16 +385,71 @@
                 "name": "Daily Heat Quantity Previous Day DHW"
             },
             "hk_betriebsart_vorgabe": {
-                "name": "HC Operating Mode Setpoint"
+                "name": "HC Operating Mode Setpoint",
+                "state": {
+                    "standby": "Standby",
+                    "time_program_1": "Time Program 1",
+                    "time_program_2": "Time Program 2",
+                    "time_program_3": "Time Program 3",
+                    "summer": "Summer",
+                    "comfort": "Comfort",
+                    "normal": "Normal",
+                    "setback": "Setback"
+                }
             },
             "hk_sowi_umschaltung": {
-                "name": "HC Summer/Winter Switchover"
+                "name": "HC Summer/Winter Switchover",
+                "state": {
+                    "off": "Off",
+                    "on": "On"
+                }
             },
             "hk_betriebsart_aktuell": {
-                "name": "HC Operating Mode Current"
+                "name": "HC Operating Mode Current",
+                "state": {
+                    "system_standby": "System Standby",
+                    "system_summer": "System Summer",
+                    "screed_function_heating": "Screed Function Heating",
+                    "screed_curing_heating": "Screed Curing Heating",
+                    "vacation": "Vacation",
+                    "time_program_1": "Time Program 1",
+                    "time_program_2": "Time Program 2",
+                    "time_program_3": "Time Program 3",
+                    "summer": "Summer",
+                    "setback": "Setback",
+                    "normal": "Normal",
+                    "comfort": "Comfort",
+                    "standby": "Standby"
+                }
             },
             "hk_status": {
-                "name": "HC Status"
+                "name": "HC Status",
+                "state": {
+                    "room_frost_protection": "Room Frost Protection",
+                    "system_frost_protection": "System Frost Protection",
+                    "input_h1_special": "Input H1: Special",
+                    "input_h1_comfort": "Input H1: Comfort",
+                    "input_h1_normal": "Input H1: Normal",
+                    "input_h1_setback": "Input H1: Setback",
+                    "input_h1_standby": "Input H1: Standby",
+                    "input_h1_emergency_stop": "Input H1: Emergency Stop",
+                    "party": "Party",
+                    "optimization": "Optimization",
+                    "outdoor_temp_level_boost": "Outdoor Temperature Level Boost",
+                    "ext_emergency_offtake": "External Emergency Offtake",
+                    "ext_excess_supply": "External Excess Supply",
+                    "ext_heat_setpoint": "External Heat Setpoint",
+                    "dhw_priority": "DHW Priority",
+                    "summer_mode_weather_compensated": "Summer Mode (Weather Compensated)",
+                    "heating_limit_room": "Heating Limit Room",
+                    "heating_limit_flow": "Heating Limit Flow",
+                    "room_thermostat": "Room Thermostat",
+                    "comfort": "Comfort",
+                    "normal": "Normal",
+                    "setback": "Setback",
+                    "frost": "Frost",
+                    "frost_protection_active": "Frost Protection Active"
+                }
             },
             "hk_raumsolltemperatur_komfort": {
                 "name": "HC Room Setpoint Temperature Comfort"
@@ -312,16 +482,71 @@
                 "name": "HC Flow Actual Temperature"
             },
             "hk3_betriebsart_vorgabe": {
-                "name": "HC3 Operating Mode Setpoint"
+                "name": "HC3 Operating Mode Setpoint",
+                "state": {
+                    "standby": "Standby",
+                    "time_program_1": "Time Program 1",
+                    "time_program_2": "Time Program 2",
+                    "time_program_3": "Time Program 3",
+                    "summer": "Summer",
+                    "comfort": "Comfort",
+                    "normal": "Normal",
+                    "setback": "Setback"
+                }
             },
             "hk3_sowi_umschaltung": {
-                "name": "HC3 Summer/Winter Switchover"
+                "name": "HC3 Summer/Winter Switchover",
+                "state": {
+                    "off": "Off",
+                    "on": "On"
+                }
             },
             "hk3_betriebsart_aktuell": {
-                "name": "HC3 Operating Mode Current"
+                "name": "HC3 Operating Mode Current",
+                "state": {
+                    "system_standby": "System Standby",
+                    "system_summer": "System Summer",
+                    "screed_function_heating": "Screed Function Heating",
+                    "screed_curing_heating": "Screed Curing Heating",
+                    "vacation": "Vacation",
+                    "time_program_1": "Time Program 1",
+                    "time_program_2": "Time Program 2",
+                    "time_program_3": "Time Program 3",
+                    "summer": "Summer",
+                    "setback": "Setback",
+                    "normal": "Normal",
+                    "comfort": "Comfort",
+                    "standby": "Standby"
+                }
             },
             "hk3_status": {
-                "name": "HC3 Status"
+                "name": "HC3 Status",
+                "state": {
+                    "room_frost_protection": "Room Frost Protection",
+                    "system_frost_protection": "System Frost Protection",
+                    "input_h1_special": "Input H1: Special",
+                    "input_h1_comfort": "Input H1: Comfort",
+                    "input_h1_normal": "Input H1: Normal",
+                    "input_h1_setback": "Input H1: Setback",
+                    "input_h1_standby": "Input H1: Standby",
+                    "input_h1_emergency_stop": "Input H1: Emergency Stop",
+                    "party": "Party",
+                    "optimization": "Optimization",
+                    "outdoor_temp_level_boost": "Outdoor Temperature Level Boost",
+                    "ext_emergency_offtake": "External Emergency Offtake",
+                    "ext_excess_supply": "External Excess Supply",
+                    "ext_heat_setpoint": "External Heat Setpoint",
+                    "dhw_priority": "DHW Priority",
+                    "summer_mode_weather_compensated": "Summer Mode (Weather Compensated)",
+                    "heating_limit_room": "Heating Limit Room",
+                    "heating_limit_flow": "Heating Limit Flow",
+                    "room_thermostat": "Room Thermostat",
+                    "comfort": "Comfort",
+                    "normal": "Normal",
+                    "setback": "Setback",
+                    "frost": "Frost",
+                    "frost_protection_active": "Frost Protection Active"
+                }
             },
             "hk3_raumsolltemperatur_komfort": {
                 "name": "HC3 Room Setpoint Temperature Comfort"
@@ -381,10 +606,20 @@
                 "name": "HC1 Frost Protection Outdoor Temperature"
             },
             "sg_aufheizoptimierung_hk1": {
-                "name": "HC1 Heat-up Optimisation"
+                "name": "HC1 Heat-up Optimisation",
+                "state": {
+                    "off": "Off"
+                }
             },
             "sg_gebaeudebauweise_hk1": {
-                "name": "HC1 Building Construction"
+                "name": "HC1 Building Construction",
+                "state": {
+                    "very_light": "Very light",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "heavy": "Heavy",
+                    "very_heavy": "Very heavy"
+                }
             },
             "sg_vorlaufsolltemperatur_minimal_hk1": {
                 "name": "HC1 Minimum Flow Setpoint"
@@ -399,10 +634,16 @@
                 "name": "HC1 Outdoor Temperature Level Raise"
             },
             "sg_warmwasserprioritaet_hk1": {
-                "name": "HC1 DHW Priority"
+                "name": "HC1 DHW Priority",
+                "state": {
+                    "priority": "Priority"
+                }
             },
             "sg_raumsolltemperatur_heizgrenze_hk1": {
-                "name": "HC1 Room Setpoint Heating Limit"
+                "name": "HC1 Room Setpoint Heating Limit",
+                "state": {
+                    "on": "On"
+                }
             }
         },
         "button": {

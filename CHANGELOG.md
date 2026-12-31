@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3.1 - 2026-12-31
+
+Fork release: upstream v0.4.3 plus translated state values.
+
+- Feature (breaking change): Translate sensor/select state values. All `value_map` states and the fault/warning status now report stable, language-independent keys (e.g. `standby`, `time_program_1`, `fault_active`) instead of German text. The displayed text comes from the German, English and Italian translations. Affected sensors are now `device_class: enum`. The `fault_status` attribute of the CANopen Fehlerblock sensor uses the same keys.
+- Upgrade: Automations, templates, conditional cards and `select.select_option` calls that use the old German texts must be changed to the new keys (e.g. `Zeitprogramm 1` becomes `time_program_1`).
+- Change: Undocumented raw values show as `unknown` instead of `Unknown (n)`. The number stays available in the `raw_value_int` attribute.
+
 ## 0.4.3 - 2026-12-20
 
 - Fix: Restore `TOTAL` as the state class for the three "Tageswärmemenge Vortag" energy sensors. This is valid for their `ENERGY` device class and allows their daily values to be recorded in long-term statistics. The cumulative `*_kumuliert` sensors remain unchanged for the Energy dashboard. Refs #31.

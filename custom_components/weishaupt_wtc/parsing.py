@@ -25,14 +25,14 @@ def decode_fault_status(raw_value: int) -> str:
     """Decode the fault status bitfield from register 121."""
     message_type = raw_value & 0x0F
     if message_type == 1:
-        return "Fehler"
+        return "fault"
     if message_type == 2:
-        return "Warnung"
+        return "warning"
     if message_type == 3:
-        return "Info"
+        return "info"
     if (raw_value >> 8) > 0:
-        return "Fehler aktiv"
-    return "Keine Meldung"
+        return "fault_active"
+    return "no_message"
 
 
 def decode_fault_status_attributes(raw_value: int) -> dict[str, Any]:
