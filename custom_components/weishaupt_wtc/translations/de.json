@@ -87,7 +87,7 @@
                     "room_thermostat": "Raumthermostat",
                     "comfort": "Komfort",
                     "normal": "Normal",
-                    "setback": "Absenk",
+                    "setback": "Absenken",
                     "frost": "Frost",
                     "frost_protection_active": "Frostschutz aktiv"
                 }
@@ -213,7 +213,7 @@
             "sg_folgewechsel": {
                 "name": "Folgewechsel",
                 "state": {
-                    "normal": "Normal",
+                    "normal": "normal",
                     "inverted": "invertiert",
                     "time_based": "zeitlich",
                     "operating_hours": "Betriebsstunden"
@@ -376,7 +376,7 @@
                     "room_thermostat": "Raumthermostat",
                     "comfort": "Komfort",
                     "normal": "Normal",
-                    "setback": "Absenk",
+                    "setback": "Absenken",
                     "frost": "Frost",
                     "frost_protection_active": "Frostschutz aktiv"
                 }
